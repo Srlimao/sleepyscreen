@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SleepyScreen Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <!-- Custom Titlebar -->
+  <div class="titlebar">
+    <div class="titlebar-logo">
+      <img src="assets/tray-icon.png" class="titlebar-icon" alt="">
+      <span class="titlebar-title">SleepyScreen</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="title-btn minimize" id="btn-minimize" title="Minimize">─</button>
+      <button class="title-btn close" id="btn-close" title="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar">
+    <button class="nav-item active" data-tab="monitors">
+      <span class="nav-icon">🖥</span>
+      <span>Monitors</span>
+    </button>
+    <button class="nav-item" data-tab="schedule">
+      <span class="nav-icon">🕐</span>
+      <span>Schedule</span>
+    </button>
+    <button class="nav-item" data-tab="hotkeys">
+      <span class="nav-icon">⌨</span>
+      <span>Hotkeys</span>
+    </button>
+    <button class="nav-item" data-tab="general">
+      <span class="nav-icon">⚙</span>
+      <span>General</span>
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- ─── Monitors Tab ─── -->
+    <section class="tab active" id="tab-monitors">
+      <div class="tab-header">
+        <h1 class="tab-title">Monitor Control</h1>
+        <p class="tab-desc">Adjust dim level per monitor or control all at once.</p>
+      </div>
+
+      <div class="card global-control">
+        <div class="card-row">
+          <div>
+            <div class="card-label">All Monitors</div>
+            <div class="card-sublabel">Toggle dimming across all connected displays</div>
+          </div>
+          <button class="btn-primary" id="btn-toggle-all">Dim All</button>
+        </div>
+        <div class="slider-row">
+          <span class="slider-label">Global dim level</span>
+          <div class="slider-wrap">
+            <input type="range" id="slider-global" min="5" max="95" value="60" class="slider">
+            <span class="slider-value" id="val-global">60%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="monitor-grid" id="monitor-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ─── Schedule Tab ─── -->
+    <section class="tab" id="tab-schedule">
+      <div class="tab-header">
+        <h1 class="tab-title">Schedule</h1>
+        <p class="tab-desc">Automatically dim screens on a time-based schedule.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <div>
+            <div class="card-label">Enable Schedule</div>
+            <div class="card-sublabel">Screens will dim automatically at the configured times</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="schedule-enabled">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card schedule-body" id="schedule-body">
+        <div class="time-row">
+          <div class="time-field">
+            <label class="field-label">Start Time</label>
+            <input type="time" id="schedule-start" class="time-input" value="20:00">
+          </div>
+          <div class="time-sep">→</div>
+          <div class="time-field">
+            <label class="field-label">End Time</label>
+            <input type="time" id="schedule-end" class="time-input" value="08:00">
+          </div>
+        </div>
+
+        <div class="slider-row mt-lg">
+          <span class="slider-label">Scheduled dim level</span>
+          <div class="slider-wrap">
+            <input type="range" id="schedule-dim" min="5" max="95" value="70" class="slider">
+            <span class="slider-value" id="val-schedule-dim">70%</span>
+          </div>
+        </div>
+
+        <div class="day-section">
+          <div class="field-label">Active Days</div>
+          <div class="day-grid" id="day-grid">
+            <button class="day-btn active" data-day="1">Mon</button>
+            <button class="day-btn active" data-day="2">Tue</button>
+            <button class="day-btn active" data-day="3">Wed</button>
+            <button class="day-btn active" data-day="4">Thu</button>
+            <button class="day-btn active" data-day="5">Fri</button>
+            <button class="day-btn active" data-day="6">Sat</button>
+            <button class="day-btn active" data-day="0">Sun</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Hotkeys Tab ─── -->
+    <section class="tab" id="tab-hotkeys">
+      <div class="tab-header">
+        <h1 class="tab-title">Keyboard Shortcuts</h1>
+        <p class="tab-desc">Click a shortcut field and press your desired key combination.</p>
+      </div>
+
+      <div class="card">
+        <div class="hotkey-row">
+          <div class="hotkey-label">
+            <div class="card-label">Toggle All Monitors</div>
+            <div class="card-sublabel">Dim / undim all screens at once</div>
+          </div>
+          <div class="hotkey-field" id="hk-toggleAll" data-action="toggleAll" tabindex="0">
+            Ctrl+Shift+D
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="monitor-hotkeys-card">
+        <!-- Per-monitor hotkeys added by JS -->
+      </div>
+    </section>
+
+    <!-- ─── General Tab ─── -->
+    <section class="tab" id="tab-general">
+      <div class="tab-header">
+        <h1 class="tab-title">General</h1>
+        <p class="tab-desc">App-wide preferences and startup options.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <div>
+            <div class="card-label">Launch at Startup</div>
+            <div class="card-sublabel">Start SleepyScreen automatically when Windows boots</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="launch-startup">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="slider-row">
+          <span class="slider-label">Default dim level</span>
+          <div class="slider-wrap">
+            <input type="range" id="default-dim" min="5" max="95" value="60" class="slider">
+            <span class="slider-value" id="val-default-dim">60%</span>
+          </div>
+        </div>
+        <p class="card-sublabel mt-sm">Used when toggling dim on with no previous level set.</p>
+      </div>
+
+      <div class="card about-card">
+        <div class="about-logo">🌙</div>
+        <div class="about-name">SleepyScreen</div>
+        <div class="about-version">v1.0.0 — Multi-monitor dimmer for Windows</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Save Button -->
+  <footer class="footer">
+    <button class="btn-save" id="btn-save">Save Settings</button>
+    <span class="save-hint" id="save-hint"></span>
+  </footer>
+
+  <script src="settings.js"></script>
+</body>
+</html>
